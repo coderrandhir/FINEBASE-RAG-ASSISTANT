@@ -1,0 +1,138 @@
+[
+ {
+  "q": "What is the minimum FD deposit?",
+  "doc": "sample_1.pdf",
+  "must": "1,000"
+ },
+ {
+  "q": "Senior citizen FD rate for 1 year?",
+  "doc": "sample_1.pdf",
+  "must": "8.00"
+ },
+ {
+  "q": "Penalty for breaking a fixed deposit early?",
+  "doc": "sample_1.pdf",
+  "must": "1.00%"
+ },
+ {
+  "q": "Above what interest income is TDS deducted?",
+  "doc": "sample_1.pdf",
+  "must": "40,000"
+ },
+ {
+  "q": "Can I trade Bitcoin?",
+  "doc": "sample_1.pdf",
+  "must": "cryptocurrency"
+ },
+ {
+  "q": "How long until a failed UPI payment is refunded?",
+  "doc": "sample_2.pdf",
+  "must": "T+2"
+ },
+ {
+  "q": "UPI limit after resetting my PIN?",
+  "doc": "sample_2.pdf",
+  "must": "5,000"
+ },
+ {
+  "q": "Compensation for delayed merchant payment reversal?",
+  "doc": "sample_2.pdf",
+  "must": "T+5"
+ },
+ {
+  "q": "How many days do I have to dispute a debit?",
+  "doc": "sample_2.pdf",
+  "must": "3 calendar"
+ },
+ {
+  "q": "Annual fee of the Luxe card?",
+  "doc": "sample_3.pdf",
+  "must": "999"
+ },
+ {
+  "q": "Cashback on the Neo card?",
+  "doc": "sample_3.pdf",
+  "must": "1.0%"
+ },
+ {
+  "q": "Interest charged on unpaid card bill?",
+  "doc": "sample_3.pdf",
+  "must": "3.49%"
+ },
+ {
+  "q": "How is minimum amount due calculated?",
+  "doc": "sample_3.pdf",
+  "must": "5%"
+ },
+ {
+  "q": "Savings interest on balance above 10 lakh?",
+  "doc": "sample_4.pdf",
+  "must": "7.00%"
+ },
+ {
+  "q": "Is there a minimum balance for savings account?",
+  "doc": "sample_4.pdf",
+  "must": "zero"
+ },
+ {
+  "q": "Charge for physical debit card?",
+  "doc": "sample_4.pdf",
+  "must": "199"
+ },
+ {
+  "q": "Foreclosure charge if I close my loan in 18 months?",
+  "doc": "sample_5.pdf",
+  "must": "3%"
+ },
+ {
+  "q": "Minimum CIBIL score for personal loan?",
+  "doc": "sample_5.pdf",
+  "must": "720"
+ },
+ {
+  "q": "Can I take a loan for 18 months tenure?",
+  "doc": "sample_5.pdf",
+  "must": "18"
+ },
+ {
+  "q": "Personal loan processing fee?",
+  "doc": "sample_5.pdf",
+  "must": "1.5%"
+ },
+ {
+  "q": "Which documents are accepted for KYC?",
+  "doc": "sample_6.pdf",
+  "must": "Passport"
+ },
+ {
+  "q": "When are Video KYC agents available?",
+  "doc": "sample_6.pdf",
+  "must": "Saturday"
+ },
+ {
+  "q": "When does an account become dormant?",
+  "doc": "sample_6.pdf",
+  "must": "24"
+ },
+ {
+  "q": "What number do I call to report fraud?",
+  "doc": "sample_6.pdf",
+  "must": "1800"
+ },
+ {
+  "q": "Do you offer home loans?",
+  "doc": null
+ },
+ {
+  "q": "What is the car loan interest rate?",
+  "doc": null
+ },
+ {
+  "q": "Can I open a demat account in the USA?",
+  "doc": null
+ },
+ {
+  "q": "Who is the CEO of FinBase?",
+  "doc": null
+ }
+]

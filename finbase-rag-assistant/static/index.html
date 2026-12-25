@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FinBase RAG Support Assistant</title>
+  <style>
+    :root { color-scheme: light; --navy:#10243e; --blue:#2463eb; --pale:#eef4ff; --line:#dce4ef; --text:#182230; --muted:#64748b; --green:#087f5b; --amber:#9a6700; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); background:#f5f7fb }
+    .shell { max-width:880px; min-height:100vh; margin:auto; background:white; display:flex; flex-direction:column; box-shadow:0 0 40px #1d355714 }
+    header { padding:20px 24px 14px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#fafdff,#edf4ff) }
+    h1 { margin:0; color:var(--navy); font-size:22px }
+    header p { margin:4px 0 0; color:var(--muted); font-size:14px }
+    #c { flex:1; padding:20px 24px 10px; overflow:auto }
+    .m { max-width:78%; border-radius:14px; padding:12px 14px; margin:12px 0; white-space:pre-wrap }
+    .u { margin-left:auto; background:var(--blue); color:white }
+    .b { background:#f3f6fa; border:1px solid var(--line) }
+    .status { margin-top:10px; padding-top:8px; border-top:1px solid var(--line); color:var(--muted); font-size:12px }
+    details { margin-top:8px; white-space:normal }
+    summary { cursor:pointer; color:var(--navy); font-size:13px }
+    .excerpt { margin:7px 0 0; color:#42526a; font-size:13px }
+    #suggestions { display:flex; flex-wrap:wrap; gap:8px; padding:0 24px 10px }
+    #suggestions button { border:1px solid #bdcce1; background:white; color:#2d4f80; border-radius:999px; padding:7px 11px; cursor:pointer }
+    form { display:flex; gap:8px; padding:12px 24px 18px; border-top:1px solid var(--line); background:white }
+    input { flex:1; min-width:0; border:1px solid #bcc9da; border-radius:10px; padding:12px 14px; font:16px system-ui }
+    input:focus { outline:3px solid #2463eb20; border-color:var(--blue) }
+    button { border:0; border-radius:9px; padding:10px 14px; font-weight:650; cursor:pointer }
+    #send { background:var(--blue); color:white }
+    #reset { background:#edf1f6; color:#40516a }
+    button:disabled { opacity:.55; cursor:wait }
+    @media(max-width:600px){.shell{box-shadow:none}.m{max-width:92%}header,#c{padding-left:16px;padding-right:16px}#suggestions{padding-left:16px;padding-right:16px}form{padding:10px 16px 14px}#reset{display:none}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><h1>FinBase Support Assistant</h1><p>Answers grounded in the supplied FinBase policy documents</p></header>
+    <div id="c" aria-live="polite"></div>
+    <div id="suggestions"></div>
+    <form id="f">
+      <input id="q" placeholder="Ask about deposits, UPI, cards, savings, loans, or KYC" required minlength="2" maxlength="500" aria-label="Your question">
+      <button id="send" type="submit">Send</button>
+      <button id="reset" type="button">Reset</button>
+    </form>
+  </main>
+  <script>
+    const c=document.getElementById('c'), q=document.getElementById('q'), f=document.getElementById('f');
+    const history=[];
+    const labels={grounded:'✓ Grounded in cited sources',verify:'⚠ Verify against the cited sources',not_found:'Not available in the knowledge base',search_only:'Search results only — add a Gemini API key for generated answers'};
+    const add=(text,kind='b')=>{const d=document.createElement('div');d.className='m '+kind;d.textContent=text;c.append(d);c.scrollTop=c.scrollHeight;return d};
+    const examples=['What is the minimum FD deposit?','Loan foreclosure charge in 18 months?','Do you offer home loans?'];
+    for(const text of examples){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{q.value=text;f.requestSubmit()};document.getElementById('suggestions').append(b)}
+    document.getElementById('reset').onclick=()=>location.reload();
+    f.onsubmit=async e=>{
+      e.preventDefault();const text=q.value.trim(),send=document.getElementById('send');if(!text||send.disabled)return;
+      send.disabled=true;q.value='';document.getElementById('suggestions').replaceChildren();add(text,'u');const bubble=add('Searching the knowledge base…','b');
+      try{
+        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,history:history.slice(-3)})});
+        if(!response.ok)throw new Error(await response.text());const j=await response.json();history.push(text);bubble.textContent=j.answer;
+        const status=document.createElement('div');status.className='status';status.textContent=labels[j.status]||j.status;bubble.append(status);
+        for(const x of j.sources||[]){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=`[${x.n}] ${x.document} · ${x.section} · p. ${x.page}`;const excerpt=document.createElement('div');excerpt.className='excerpt';excerpt.textContent=x.excerpt;details.append(summary,excerpt);bubble.append(details)}
+      }catch(error){bubble.textContent='Something went wrong while answering. Please try again.'}finally{send.disabled=false;c.scrollTop=c.scrollHeight}
+    };
+  </script>
+</body>
+</html>
